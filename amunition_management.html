@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ACS - Ammunition Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0e14;
+        }
+        .mono {
+            font-family: 'JetBrains_Mono', monospace;
+        }
+        /* Custom scrollbar for tactical feel */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0e14; }
+        ::-webkit-scrollbar-thumb { background: #414753; border-radius: 2px; }
+    </style>
+</head>
+<body class="text-on-background overflow-hidden h-screen flex flex-col">
+<!-- TOP NAVIGATION BAR -->
+<header class="fixed top-0 w-full h-[48px] z-50 bg-[#161b22] dark:bg-[#0a0e14] border-b border-[#30363d] dark:border-[#414753]/15 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+<span class="font-['Inter'] font-semibold text-[18px] uppercase tracking-wider text-[#f0f6fc] dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-[#aac7ff]" style="font-variation-settings: 'FILL' 1;">shield</span>
+                ACS ARMORY COMMAND SYSTEM
+            </span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-2 bg-[#1c2026] px-3 py-1 border border-[#30363d] rounded">
+<span class="material-symbols-outlined text-[16px] text-[#8b949e]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-[11px] font-mono w-48 text-on-surface placeholder-[#8b949e]" placeholder="SEARCH ASSETS..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#8b949e] hover:text-[#aac7ff] cursor-pointer">notifications</span>
+<div class="flex items-center gap-2 px-2 py-1 rounded hover:bg-[#1f6feb]/10 transition-colors cursor-pointer">
+<span class="text-[12px] font-mono text-on-surface">SGT. SHARMA</span>
+<img alt="Avatar" class="w-6 h-6 rounded-sm object-cover border border-[#414753]" data-alt="Portrait of a military logistics officer in tactical gear with a serious expression and short hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvWfJleKymQaBhwLRyldieRmuVkt5cC6oqMLh9AJPsBbcuZHwdmMj13Vu2DIoXa5_wB4cwwpyrcAHlIUo23q_hI8QHAU_IR33nsFEArBGqu2tEJMZzSbuXrLA0e0rpv82oBLYQlyA_vOq_3l6wT-MATMrHeMGeet3ck5g0B8RW5O0JB4McSlxIonjdloSGonVQMxig2PtQth71uLjPSiaRMj5pHduPPvUYL-SjqXkS8V7Cmtifqh72Fj--z4MMWScl76z5PNZ4Warf"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-[48px]">
+<!-- SIDE NAVIGATION BAR -->
+<nav class="fixed left-0 top-[48px] h-[calc(100vh-48px)] w-[220px] z-40 bg-[#161b22] dark:bg-[#181c22] border-r border-[#30363d] dark:border-[#414753]/15 flex flex-col pt-4 pb-8">
+<div class="px-4 mb-6">
+<div class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em] text-[#8b949e]">ARMORY COMMAND</div>
+<div class="text-[9px] font-['JetBrains_Mono'] text-[#414753]">v2.4.1 UNCLASSIFIED</div>
+</div>
+<div class="flex flex-col flex-1 gap-y-1">
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all group" href="acs_dashboard.html">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">DASHBOARD</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="weapon_inventory.html">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">INVENTORY</span>
+</a>
+<a class="bg-[#1f6feb] text-white border-l-[3px] border-[#388bfd] flex items-center gap-3 px-4 py-2 font-bold" href="amunition_management.html">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">explosion</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">AMMUNITION</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="issue.html">
+<span class="material-symbols-outlined text-[18px]">output</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">ISSUE / ASSIGN</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="returns.html">
+<span class="material-symbols-outlined text-[18px]">input</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">RETURNS</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="alert.html">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">ALERTS</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="audit.html">
+<span class="material-symbols-outlined text-[18px]">assignment</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">AUDIT LOGS</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="reports.html">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">REPORTS</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="user_management.html">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">USER MANAGEMENT</span>
+</a>
+</div>
+<div class="mt-auto border-t border-[#30363d] pt-4 flex flex-col gap-y-1">
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">SETTINGS</span>
+</a>
+<a class="text-[#8b949e] hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all" href="login.html">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em]">LOGOUT</span>
+</a>
+</div>
+</nav>
+<!-- MAIN CONTENT AREA -->
+<main class="ml-[220px] flex-1 overflow-y-auto bg-[#0a0e14]">
+<!-- ALERT BANNER -->
+<div class="w-full bg-[#8B1538] flex items-center justify-between px-6 py-3 border-b border-[#F85149]/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#F85149]" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="text-[#F85149] font-bold text-[14px] tracking-wide">
+                        CRITICAL: 5.56mm NATO stock is below minimum threshold (120 rds remaining)
+                    </span>
+</div>
+<button class="bg-[#F85149] text-white text-[11px] font-bold px-4 py-1.5 rounded-sm hover:bg-[#d4352f] transition-colors">
+                    REORDER NOW
+                </button>
+</div>
+<div class="p-8 flex gap-8">
+<!-- LEFT CONTENT: TABLE -->
+<div class="flex-1 space-y-8">
+<div class="flex items-end justify-between border-b border-[#414753]/20 pb-4">
+<div>
+<h1 class="text-2xl font-semibold text-white tracking-tight">AMMUNITION INVENTORY</h1>
+<p class="text-[12px] font-mono text-[#8b949e] mt-1">TOTAL ASSET VALUE: $142,850.22 | LAST UPDATED: 04:22 Zulu</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container-high border border-outline-variant/30 text-on-surface text-[11px] font-mono px-4 py-2 hover:bg-surface-bright transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">file_download</span> EXPORT CSV
+                            </button>
+<button class="bg-primary text-on-primary text-[11px] font-bold px-4 py-2 hover:bg-primary-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">add</span> NEW BATCH
+                            </button>
+</div>
+</div>
+<!-- DATA TABLE -->
+<div class="bg-surface-container-low rounded-sm overflow-hidden border border-[#414753]/15">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/30 border-b border-[#414753]/20">
+<th class="px-6 py-4 text-[11px] font-mono uppercase tracking-[0.1em] text-[#8b949e]">AMMO TYPE</th>
+<th class="px-6 py-4 text-[11px] font-mono uppercase tracking-[0.1em] text-[#8b949e]">BATCH NO.</th>
+<th class="px-6 py-4 text-[11px] font-mono uppercase tracking-[0.1em] text-[#8b949e]">QTY CURRENT</th>
+<th class="px-6 py-4 text-[11px] font-mono uppercase tracking-[0.1em] text-[#8b949e]">THRESHOLD</th>
+<th class="px-6 py-4 text-[11px] font-mono uppercase tracking-[0.1em] text-[#8b949e]">STATUS</th>
+<th class="px-6 py-4 text-[11px] font-mono uppercase tracking-[0.1em] text-[#8b949e]">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#414753]/10">
+<!-- ROW 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-error"></div>
+<div>
+<div class="text-sm font-semibold text-white">5.56mm NATO</div>
+<div class="text-[10px] text-[#8b949e] uppercase">M855 Ball</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-mono text-[12px] text-[#aac7ff]">BT-2024-011</td>
+<td class="px-6 py-5">
+<span class="text-xl font-mono font-bold text-error">120</span>
+<span class="text-[10px] text-[#8b949e] ml-1 uppercase">RDS</span>
+</td>
+<td class="px-6 py-5 font-mono text-[12px] text-[#8b949e]">500</td>
+<td class="px-6 py-5 w-48">
+<div class="space-y-1">
+<div class="flex justify-between text-[9px] font-mono text-error uppercase">
+<span>CRITICAL</span>
+<span>24%</span>
+</div>
+<div class="h-1.5 w-full bg-[#30363d] rounded-full overflow-hidden">
+<div class="h-full bg-error w-[24%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<button class="text-[#8b949e] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</td>
+</tr>
+<!-- ROW 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-[#2EA043]"></div>
+<div>
+<div class="text-sm font-semibold text-white">9mm Parabellum</div>
+<div class="text-[10px] text-[#8b949e] uppercase">Full Metal Jacket</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-mono text-[12px] text-[#aac7ff]">BT-2024-008</td>
+<td class="px-6 py-5">
+<span class="text-xl font-mono font-bold text-white">1,847</span>
+<span class="text-[10px] text-[#8b949e] ml-1 uppercase">RDS</span>
+</td>
+<td class="px-6 py-5 font-mono text-[12px] text-[#8b949e]">1,000</td>
+<td class="px-6 py-5 w-48">
+<div class="space-y-1">
+<div class="flex justify-between text-[9px] font-mono text-[#2EA043] uppercase">
+<span>SAFE</span>
+<span>92%</span>
+</div>
+<div class="h-1.5 w-full bg-[#30363d] rounded-full overflow-hidden">
+<div class="h-full bg-[#2EA043] w-[92%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<button class="text-[#8b949e] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</td>
+</tr>
+<!-- ROW 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-[#D29922]"></div>
+<div>
+<div class="text-sm font-semibold text-white">.50 BMG</div>
+<div class="text-[10px] text-[#8b949e] uppercase">Armor Piercing</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-mono text-[12px] text-[#aac7ff]">BT-2024-003</td>
+<td class="px-6 py-5">
+<span class="text-xl font-mono font-bold text-[#D29922]">340</span>
+<span class="text-[10px] text-[#8b949e] ml-1 uppercase">RDS</span>
+</td>
+<td class="px-6 py-5 font-mono text-[12px] text-[#8b949e]">400</td>
+<td class="px-6 py-5 w-48">
+<div class="space-y-1">
+<div class="flex justify-between text-[9px] font-mono text-[#D29922] uppercase">
+<span>LOW</span>
+<span>42%</span>
+</div>
+<div class="h-1.5 w-full bg-[#30363d] rounded-full overflow-hidden">
+<div class="h-full bg-[#D29922] w-[42%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<button class="text-[#8b949e] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- ANALYTICS PREVIEW SECTION -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-4 border-l-2 border-[#aac7ff]">
+<div class="text-[10px] font-mono text-[#8b949e] uppercase">Active Depletion Rate</div>
+<div class="text-2xl font-mono font-bold text-white mt-1">142<span class="text-xs text-[#8b949e] ml-2">RDS/DAY</span></div>
+</div>
+<div class="bg-surface-container-low p-4 border-l-2 border-[#D29922]">
+<div class="text-[10px] font-mono text-[#8b949e] uppercase">Pending Shipments</div>
+<div class="text-2xl font-mono font-bold text-white mt-1">02<span class="text-xs text-[#8b949e] ml-2">EN ROUTE</span></div>
+</div>
+<div class="bg-surface-container-low p-4 border-l-2 border-error">
+<div class="text-[10px] font-mono text-[#8b949e] uppercase">Critical Shortages</div>
+<div class="text-2xl font-mono font-bold text-white mt-1">01<span class="text-xs text-[#8b949e] ml-2">IMMEDIATE ACTION</span></div>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: UPDATE STOCK (Slide-in simulation) -->
+<aside class="w-[340px] bg-surface-container-high border-l border-[#414753]/20 flex flex-col -m-8 ml-0">
+<div class="p-6 border-b border-[#414753]/20 bg-surface-container-highest/20">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-sm font-bold text-white uppercase tracking-wider">Update Ammunition Stock</h2>
+<span class="material-symbols-outlined text-[#8b949e] cursor-pointer hover:text-white">close</span>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-lowest p-3 border border-[#414753]/30">
+<div class="p-2 bg-error/10 text-error">
+<span class="material-symbols-outlined">explosion</span>
+</div>
+<div>
+<div class="text-[12px] font-bold text-white">5.56mm NATO</div>
+<div class="text-[10px] font-mono text-[#8b949e]">BATCH: BT-2024-011</div>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 space-y-6">
+<!-- Current Info -->
+<div class="flex justify-between items-center px-4 py-3 bg-surface-container-low border border-[#414753]/10">
+<span class="text-[11px] font-mono text-[#8b949e]">CURRENT QUANTITY</span>
+<span class="text-xl font-mono font-bold text-white">120</span>
+</div>
+<!-- Update Inputs -->
+<div class="space-y-4">
+<div>
+<label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Add to Inventory (+)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-outline-variant/30 text-on-surface font-mono text-lg focus:ring-primary focus:border-primary px-4 py-3" placeholder="0" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-mono text-[#414753]">RDS</span>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Deduct from Inventory (-)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-outline-variant/30 text-on-surface font-mono text-lg focus:ring-primary focus:border-primary px-4 py-3" placeholder="0" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-mono text-[#414753]">RDS</span>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Adjustment Reason</label>
+<select class="w-full bg-surface-container-lowest border-outline-variant/30 text-on-surface font-mono text-sm focus:ring-primary focus:border-primary px-4 py-3 appearance-none">
+<option>SELECT REASON...</option>
+<option>RANGE TRAINING</option>
+<option>OPERATIONAL DEPLOYMENT</option>
+<option>STOCK REPLENISHMENT</option>
+<option>DAMAGED / EXPIRED</option>
+<option>TRANSFER TO UNIT</option>
+</select>
+</div>
+</div>
+<!-- Warnings/Notices -->
+<div class="bg-error/5 border border-error/20 p-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-error text-[18px]">info</span>
+<p class="text-[11px] text-[#c1c6d6] leading-relaxed">
+                                    Adjustments over 1,000 units require secondary authorization from the Quartermaster General.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-6 border-t border-[#414753]/20 bg-surface-container-lowest">
+<button class="w-full bg-primary text-on-primary font-bold py-3 uppercase tracking-widest text-[12px] hover:bg-primary-container transition-all flex justify-center items-center gap-2">
+                            CONFIRM STOCK UPDATE
+                        </button>
+<button class="w-full text-[#8b949e] font-mono text-[10px] mt-4 uppercase hover:text-white">
+                            Cancel &amp; Revert Changes
+                        </button>
+</div>
+</aside>
+</div>
+<!-- SYSTEM HUD FOOTER (Asset Header Style) -->
+<div class="fixed bottom-0 left-[220px] right-0 h-[32px] bg-surface-container-highest border-t border-[#414753]/30 px-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-mono text-white/60">SYSTEM STATUS: <span class="text-[#2EA043]">OPERATIONAL</span></span>
+<span class="w-[1px] h-3 bg-[#414753]"></span>
+<span class="text-[10px] font-mono text-white/60">DB LATENCY: 14ms</span>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-[10px] font-mono text-white/60">LAT: 42.3622</span>
+<span class="text-[10px] font-mono text-white/60">LNG: -71.0571</span>
+<span class="text-[10px] font-mono text-white/60">09:42:15 ZULU</span>
+</div>
+</div>
+</main>
+</div>
+<script src="shared.js"></script>
+</body></html>

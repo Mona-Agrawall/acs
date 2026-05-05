@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ACS ARMORY COMMAND SYSTEM - DASHBOARD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+    .status-pulse { animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse-red { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    .glass-overlay { background: rgba(53, 57, 64, 0.8); backdrop-filter: blur(20px); }
+</style>
+</head>
+<body class="dark overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full h-[48px] z-50 bg-[#161b22] dark:bg-[#0a0e14] border-b border-[#30363d] dark:border-[#414753]/15 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+<span class="text-[18px] font-semibold text-[#f0f6fc] dark:text-white flex items-center gap-2 font-['Inter'] uppercase tracking-wider">
+<span class="material-symbols-outlined text-[#aac7ff]" data-icon="shield">shield</span>
+                ACS ARMORY COMMAND SYSTEM
+            </span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-[#8b949e] hover:text-[#aac7ff] cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="flex items-center gap-3 py-1 px-3 bg-[#1c2026] rounded border border-[#30363d]">
+<span class="font-['JetBrains_Mono'] text-[12px] text-[#aac7ff]">SGT. SHARMA</span>
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-bold text-on-primary">JS</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[48px] h-[calc(100vh-48px)] w-[220px] z-40 bg-[#161b22] dark:bg-[#181c22] border-r border-[#30363d] dark:border-[#414753]/15 flex flex-col pt-4 pb-8 h-full gap-y-1">
+<div class="px-4 mb-4">
+<div class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em] text-[#8b949e]">SYSTEM NAV</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="bg-[#1f6feb] text-white border-l-[3px] border-[#388bfd] flex items-center gap-3 px-4 py-2 font-bold font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="acs_dashboard.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="dashboard">dashboard</span>
+                DASHBOARD
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="weapon_inventory.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="gun">swords</span>
+                INVENTORY
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="amunition_management.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="explosion">explosion</span>
+                AMMUNITION
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="issue.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="output">output</span>
+                ISSUE / ASSIGN
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="returns.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="input">input</span>
+                RETURNS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="alert.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="notifications">notifications</span>
+                ALERTS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="audit.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="assignment">assignment</span>
+                AUDIT LOGS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="reports.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="trending_up">trending_up</span>
+                REPORTS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="user_management.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="person">person</span>
+                USER MANAGEMENT
+            </a>
+</nav>
+<div class="mt-auto border-t border-[#30363d]/50 pt-4 space-y-1">
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="settings">settings</span>
+                SETTINGS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="login.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+                LOGOUT
+            </a>
+<div class="px-4 mt-4 opacity-40">
+<div class="text-[9px] font-['JetBrains_Mono'] text-[#8b949e]">v2.4.1 UNCLASSIFIED</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[220px] mt-[48px] p-6 h-[calc(100vh-48px)] overflow-y-auto bg-surface">
+<!-- Header HUD -->
+<div class="flex justify-between items-end mb-8 border-b border-outline-variant/15 pb-4">
+<div>
+<h1 class="text-[28px] font-bold font-headline tracking-tight text-white uppercase">Sovereign Command Dashboard</h1>
+<p class="text-[13px] text-outline font-body mt-1">Operational Telemetry &amp; Asset Oversight — <span class="text-primary font-mono">SEC-LVL: 4</span></p>
+</div>
+<div class="flex gap-4 font-mono text-[11px] text-outline">
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-[#8b949e]">UPTIME</span>
+<span class="text-on-surface">142:12:09</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/30"></div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] text-[#8b949e]">SYSTEM LOAD</span>
+<span class="text-accent-safe">STABLE</span>
+</div>
+</div>
+</div>
+<!-- STAT CARDS ROW -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+<!-- TOTAL WEAPONS -->
+<div class="bg-[#161B22] border border-[#30363D] border-t-2 border-t-primary-container p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-['Inter'] font-semibold text-[#8b949e] uppercase tracking-wider">TOTAL WEAPONS</span>
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="mt-4">
+<div class="text-[32px] font-mono font-bold text-white">248</div>
+<div class="text-[12px] font-mono text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                        +3 THIS WEEK
+                    </div>
+</div>
+</div>
+<!-- WEAPONS ISSUED -->
+<div class="bg-[#161B22] border border-[#30363D] border-t-2 border-t-accent-warning p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-['Inter'] font-semibold text-[#8b949e] uppercase tracking-wider">WEAPONS ISSUED</span>
+<span class="material-symbols-outlined text-accent-warning text-[20px]" data-icon="person_search">person_search</span>
+</div>
+<div class="mt-4">
+<div class="text-[32px] font-mono font-bold text-white">73</div>
+<div class="text-[12px] font-mono text-accent-warning">29.4% OF TOTAL</div>
+</div>
+</div>
+<!-- AVAILABLE -->
+<div class="bg-[#161B22] border border-[#30363D] border-t-2 border-t-accent-safe p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-['Inter'] font-semibold text-[#8b949e] uppercase tracking-wider">AVAILABLE</span>
+<span class="material-symbols-outlined text-accent-safe text-[20px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="mt-4">
+<div class="text-[32px] font-mono font-bold text-white">175</div>
+<div class="text-[12px] font-mono text-accent-safe">READY TO ISSUE</div>
+</div>
+</div>
+<!-- CRITICAL ALERTS -->
+<div class="bg-[#161B22] border border-[#30363D] border-t-2 border-t-accent-critical p-4 flex flex-col justify-between relative overflow-hidden">
+<div class="flex justify-between items-start">
+<span class="text-[11px] font-['Inter'] font-semibold text-[#8b949e] uppercase tracking-wider">CRITICAL ALERTS</span>
+<span class="material-symbols-outlined text-accent-critical text-[20px] status-pulse" data-icon="warning">warning</span>
+</div>
+<div class="mt-4">
+<div class="text-[32px] font-mono font-bold text-accent-critical">4</div>
+<div class="text-[12px] font-mono text-accent-critical uppercase tracking-tighter">Requires Immediate Action</div>
+</div>
+<div class="absolute bottom-0 right-0 opacity-5">
+<span class="material-symbols-outlined text-[80px]" data-icon="emergency_home">emergency_home</span>
+</div>
+</div>
+</div>
+<!-- MIDDLE ROW -->
+<div class="grid grid-cols-10 gap-6 mb-6">
+<!-- INVENTORY STATUS CHART (Left 60%) -->
+<div class="col-span-10 lg:col-span-6 bg-[#161B22] border border-[#30363D] p-5">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-[11px] font-semibold text-[#8b949e] uppercase tracking-wider flex items-center gap-2">
+<span class="w-2 h-4 bg-primary-container"></span>
+                        Inventory Status — Last 30 Days
+                    </h3>
+<div class="flex gap-4 text-[10px] font-mono">
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 bg-accent-safe"></span> AVAILABLE</div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 bg-accent-warning"></span> ISSUED</div>
+<div class="flex items-center gap-1.5"><span class="w-2 h-2 bg-accent-critical"></span> MAINT.</div>
+</div>
+</div>
+<div class="h-[240px] flex items-end gap-3 px-4 relative">
+<!-- Grid Background Lines -->
+<div class="absolute inset-x-0 top-0 bottom-0 flex flex-col justify-between opacity-10 pointer-events-none px-4">
+<div class="border-t border-[#21262D] w-full"></div>
+<div class="border-t border-[#21262D] w-full"></div>
+<div class="border-t border-[#21262D] w-full"></div>
+<div class="border-t border-[#21262D] w-full"></div>
+<div class="border-t border-[#21262D] w-full"></div>
+</div>
+<!-- Chart Bars -->
+<div class="flex-1 flex flex-col justify-end gap-1 group">
+<div class="w-full bg-accent-critical" style="height: 10%;"></div>
+<div class="w-full bg-accent-warning" style="height: 25%;"></div>
+<div class="w-full bg-accent-safe" style="height: 65%;"></div>
+<span class="text-[9px] font-mono mt-2 text-center opacity-40">WK 01</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1">
+<div class="w-full bg-accent-critical" style="height: 12%;"></div>
+<div class="w-full bg-accent-warning" style="height: 30%;"></div>
+<div class="w-full bg-accent-safe" style="height: 58%;"></div>
+<span class="text-[9px] font-mono mt-2 text-center opacity-40">WK 02</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1">
+<div class="w-full bg-accent-critical" style="height: 8%;"></div>
+<div class="w-full bg-accent-warning" style="height: 22%;"></div>
+<div class="w-full bg-accent-safe" style="height: 70%;"></div>
+<span class="text-[9px] font-mono mt-2 text-center opacity-40">WK 03</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1">
+<div class="w-full bg-accent-critical" style="height: 15%;"></div>
+<div class="w-full bg-accent-warning" style="height: 35%;"></div>
+<div class="w-full bg-accent-safe" style="height: 50%;"></div>
+<span class="text-[9px] font-mono mt-2 text-center opacity-40">WK 04</span>
+</div>
+<div class="flex-1 flex flex-col justify-end gap-1">
+<div class="w-full bg-accent-critical" style="height: 5%;"></div>
+<div class="w-full bg-accent-warning" style="height: 28%;"></div>
+<div class="w-full bg-accent-safe" style="height: 67%;"></div>
+<span class="text-[9px] font-mono mt-2 text-center opacity-40">WK 05</span>
+</div>
+</div>
+</div>
+<!-- ACTIVE ALERTS (Right 40%) -->
+<div class="col-span-10 lg:col-span-4 bg-[#161B22] border border-[#30363D] flex flex-col">
+<div class="p-4 border-b border-[#30363D] flex justify-between items-center bg-[#1c2128]">
+<h3 class="text-[11px] font-semibold text-[#f0f6fc] uppercase tracking-wider">Active Alerts</h3>
+<span class="px-2 py-0.5 bg-error text-on-error font-mono text-[10px] font-bold">4 PRIORITY</span>
+</div>
+<div class="flex-1 overflow-y-auto divide-y divide-[#30363D]">
+<!-- Alert Item 1 -->
+<div class="p-4 hover:bg-[#1c2128] transition-colors group">
+<div class="flex gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-accent-critical shrink-0"></div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="text-[12px] font-bold text-white font-headline">OVERDUE RETURN</span>
+<span class="text-[10px] font-mono text-accent-critical">3 DAYS OVERDUE</span>
+</div>
+<div class="mt-1 text-[11px] font-mono text-[#8b949e]">
+                                    ASSET: <span class="text-on-surface">M4A1 #SN-2847</span><br/>
+                                    OFFICER: <span class="text-on-surface">CPL. VERMA</span>
+</div>
+<div class="mt-3 flex gap-2">
+<button class="px-3 py-1 bg-[#238636] text-white text-[10px] font-bold uppercase tracking-wider transition-all hover:bg-[#2ea043]">Acknowledge</button>
+<button class="px-3 py-1 border border-[#30363D] text-[#c9d1d9] text-[10px] font-bold uppercase tracking-wider hover:border-[#8b949e]">Details</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Alert Item 2 -->
+<div class="p-4 hover:bg-[#1c2128] transition-colors">
+<div class="flex gap-3">
+<div class="mt-1 w-2 h-2 rounded-full bg-accent-warning shrink-0"></div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<span class="text-[12px] font-bold text-white font-headline">MAINTENANCE DUE</span>
+<span class="text-[10px] font-mono text-accent-warning">UPCOMING</span>
+</div>
+<div class="mt-1 text-[11px] font-mono text-[#8b949e]">
+                                    ASSET: <span class="text-on-surface">SIG SAUER P320 #SN-1102</span><br/>
+                                    LEVEL: <span class="text-on-surface">QUARTERLY INSPECTION</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM ROW: RECENT OPERATIONS LOG -->
+<div class="bg-[#161B22] border border-[#30363D] overflow-hidden">
+<div class="p-4 border-b border-[#30363D] flex justify-between items-center">
+<h3 class="text-[11px] font-semibold text-[#8b949e] uppercase tracking-wider">Recent Operations Log</h3>
+<button class="text-[10px] font-mono text-primary flex items-center gap-1 hover:underline">
+                    VIEW ALL LOGS <span class="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-[#10141a] border-b border-[#30363D]">
+<tr>
+<th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Timestamp</th>
+<th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Action Type</th>
+<th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Asset ID</th>
+<th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Officer</th>
+<th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Verification</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#30363D]/50">
+<tr class="bg-[#0D1117] hover:bg-[#1f6feb]/5 transition-colors">
+<td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2023-10-24 14:02:44</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold border-l-2 border-primary uppercase">Issue Out</span>
+</td>
+<td class="px-6 py-4 font-mono text-[12px] text-white">GLOCK-17-#9902</td>
+<td class="px-6 py-4 text-[12px] text-on-surface">SGT. MALHOTRA</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-accent-safe text-[11px] font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
+                                    BIOMETRIC OK
+                                </div>
+</td>
+</tr>
+<tr class="bg-[#161B22] hover:bg-[#1f6feb]/5 transition-colors">
+<td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2023-10-24 13:45:12</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-accent-safe/10 text-accent-safe text-[10px] font-bold border-l-2 border-accent-safe uppercase">Asset Return</span>
+</td>
+<td class="px-6 py-4 font-mono text-[12px] text-white">M249-SAW-#0041</td>
+<td class="px-6 py-4 text-[12px] text-on-surface">LT. JACKSON</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-accent-safe text-[11px] font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
+                                    PASS
+                                </div>
+</td>
+</tr>
+<tr class="bg-[#0D1117] hover:bg-[#1f6feb]/5 transition-colors">
+<td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2023-10-24 11:20:05</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-accent-critical/10 text-accent-critical text-[10px] font-bold border-l-2 border-accent-critical uppercase">Flag Entry</span>
+</td>
+<td class="px-6 py-4 font-mono text-[12px] text-white">REM-870-#8212</td>
+<td class="px-6 py-4 text-[12px] text-on-surface">CPL. VERMA</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-accent-critical text-[11px] font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="error">error</span>
+                                    MISMATCH
+                                </div>
+</td>
+</tr>
+<tr class="bg-[#161B22] hover:bg-[#1f6feb]/5 transition-colors">
+<td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2023-10-24 09:12:33</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold border-l-2 border-primary uppercase">Issue Out</span>
+</td>
+<td class="px-6 py-4 font-mono text-[12px] text-white">M4A1-CAR-#4421</td>
+<td class="px-6 py-4 text-[12px] text-on-surface">CAPT. ROGERS</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-accent-safe text-[11px] font-bold">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
+                                    PIN OK
+                                </div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Visual Accents -->
+<div class="fixed bottom-4 right-4 z-50">
+<button class="bg-primary text-on-primary w-12 h-12 flex items-center justify-center shadow-lg hover:bg-primary-container transition-all" title="Quick Issue">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<script src="shared.js"></script>
+</body></html>

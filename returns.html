@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ACS ARMORY COMMAND SYSTEM - RETURNS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body class="dark overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full h-[48px] z-50 bg-[#161b22] dark:bg-[#0a0e14] border-b border-[#30363d] dark:border-[#414753]/15 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+    <span class="font-['Inter'] font-semibold text-[18px] uppercase tracking-wider text-[#f0f6fc] dark:text-white flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#aac7ff]">shield</span>
+        ACS ARMORY COMMAND SYSTEM
+    </span>
+</div>
+<div class="flex items-center gap-6">
+    <div class="relative">
+        <span class="material-symbols-outlined text-[#8b949e] hover:text-[#aac7ff] cursor-pointer transition-colors">notifications</span>
+        <span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+    </div>
+    <div class="flex items-center gap-3 py-1 px-3 bg-[#1c2026] rounded border border-[#30363d]">
+        <span class="font-['JetBrains_Mono'] text-[12px] text-[#aac7ff]">SGT. SHARMA</span>
+        <div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-bold text-on-primary">JS</div>
+    </div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[48px] h-[calc(100vh-48px)] w-[220px] z-40 bg-[#161b22] dark:bg-[#181c22] border-r border-[#30363d] dark:border-[#414753]/15 flex flex-col pt-4 pb-8 gap-y-1">
+<div class="px-4 mb-4">
+    <div class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em] text-[#8b949e]">SYSTEM NAV</div>
+</div>
+<nav class="flex-1 space-y-1">
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="acs_dashboard.html">
+        <span class="material-symbols-outlined text-[18px]">dashboard</span> DASHBOARD
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="weapon_inventory.html">
+        <span class="material-symbols-outlined text-[18px]">swords</span> INVENTORY
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="amunition_management.html">
+        <span class="material-symbols-outlined text-[18px]">explosion</span> AMMUNITION
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="issue.html">
+        <span class="material-symbols-outlined text-[18px]">output</span> ISSUE / ASSIGN
+    </a>
+    <a class="bg-[#1f6feb] text-white border-l-[3px] border-[#388bfd] flex items-center gap-3 px-4 py-2 font-bold font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="returns.html">
+        <span class="material-symbols-outlined text-[18px]">input</span> RETURNS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="alert.html">
+        <span class="material-symbols-outlined text-[18px]">notifications</span> ALERTS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="audit.html">
+        <span class="material-symbols-outlined text-[18px]">assignment</span> AUDIT LOGS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="reports.html">
+        <span class="material-symbols-outlined text-[18px]">trending_up</span> REPORTS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="user_management.html">
+        <span class="material-symbols-outlined text-[18px]">person</span> USER MANAGEMENT
+    </a>
+</nav>
+<div class="mt-auto border-t border-[#30363d]/50 pt-4 space-y-1">
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="#">
+        <span class="material-symbols-outlined text-[18px]">settings</span> SETTINGS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="login.html">
+        <span class="material-symbols-outlined text-[18px]">logout</span> LOGOUT
+    </a>
+    <div class="px-4 mt-4 opacity-40">
+        <div class="text-[9px] font-['JetBrains_Mono'] text-[#8b949e]">v2.4.1 UNCLASSIFIED</div>
+    </div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[220px] mt-[48px] p-6 h-[calc(100vh-48px)] overflow-y-auto bg-[#0a0e14]">
+    <!-- Header -->
+    <div class="flex justify-between items-end mb-8 border-b border-outline-variant/15 pb-4">
+        <div>
+            <h1 class="text-[28px] font-bold font-headline tracking-tight text-white uppercase">Weapon Returns</h1>
+            <p class="text-[13px] text-outline font-body mt-1">Process weapon returns and verify asset condition — <span class="text-primary font-mono">SEC-LVL: 4</span></p>
+        </div>
+        <div class="flex gap-4 font-mono text-[11px] text-outline">
+            <div class="flex flex-col items-end">
+                <span class="text-[10px] text-[#8b949e]">PENDING RETURNS</span>
+                <span class="text-accent-warning font-bold">07</span>
+            </div>
+            <div class="w-px h-8 bg-outline-variant/30"></div>
+            <div class="flex flex-col items-end">
+                <span class="text-[10px] text-[#8b949e]">PROCESSED TODAY</span>
+                <span class="text-accent-safe font-bold">12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Return Processing Form -->
+    <div class="grid grid-cols-12 gap-6 mb-6">
+        <div class="col-span-12 lg:col-span-7">
+            <div class="bg-[#161B22] border border-[#30363D] p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2 h-6 bg-primary-container"></span>
+                    <h3 class="text-[11px] font-semibold text-[#f0f6fc] uppercase tracking-wider">Process Return</h3>
+                </div>
+                <div class="space-y-5">
+                    <div>
+                        <label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Asset Serial Number</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-[#8b949e] text-[18px]">qr_code_scanner</span>
+                            <input class="w-full bg-[#0d1117] border border-[#30363d] pl-10 pr-4 py-3 font-mono text-[13px] text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="SCAN OR ENTER SERIAL NUMBER..." type="text"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Returning Officer ID</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-[#8b949e] text-[18px]">badge</span>
+                            <input class="w-full bg-[#0d1117] border border-[#30363d] pl-10 pr-4 py-3 font-mono text-[13px] text-on-surface focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="OFFICER ID..." type="text"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Condition Assessment</label>
+                        <select class="w-full bg-[#0d1117] border border-[#30363d] px-4 py-3 font-mono text-[13px] text-on-surface focus:ring-1 focus:ring-primary appearance-none">
+                            <option>SELECT CONDITION...</option>
+                            <option>SERVICEABLE — NO DAMAGE</option>
+                            <option>MINOR WEAR — FIELD USE</option>
+                            <option>REQUIRES MAINTENANCE</option>
+                            <option>DAMAGED — NEEDS REPAIR</option>
+                            <option>UNSERVICEABLE — DECOMMISSION</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Ammunition Returned (Rounds)</label>
+                        <input class="w-full bg-[#0d1117] border border-[#30363d] px-4 py-3 font-mono text-[13px] text-on-surface focus:ring-1 focus:ring-primary outline-none" placeholder="0" type="number"/>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-mono text-[#8b949e] block mb-2 uppercase tracking-widest">Notes / Remarks</label>
+                        <textarea class="w-full bg-[#0d1117] border border-[#30363d] px-4 py-3 font-mono text-[13px] text-on-surface focus:ring-1 focus:ring-primary outline-none h-20 resize-none" placeholder="Any observations or damage notes..."></textarea>
+                    </div>
+                    <button class="w-full bg-primary text-on-primary font-bold py-3.5 uppercase tracking-widest text-[12px] hover:bg-primary-container transition-all flex justify-center items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">task_alt</span> CONFIRM RETURN & LOG
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Returns Queue -->
+        <div class="col-span-12 lg:col-span-5">
+            <div class="bg-[#161B22] border border-[#30363D] flex flex-col h-full">
+                <div class="p-4 border-b border-[#30363D] flex justify-between items-center bg-[#1c2128]">
+                    <h3 class="text-[11px] font-semibold text-[#f0f6fc] uppercase tracking-wider">Pending Returns Queue</h3>
+                    <span class="px-2 py-0.5 bg-accent-warning/20 text-accent-warning font-mono text-[10px] font-bold">7 OVERDUE</span>
+                </div>
+                <div class="flex-1 overflow-y-auto divide-y divide-[#30363D]">
+                    <div class="p-4 hover:bg-[#1c2128] transition-colors cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[12px] font-bold text-white">M4A1 CARBINE — SN-2847</span>
+                            <span class="text-[10px] font-mono text-accent-critical">3D OVERDUE</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#8b949e]">CPL. VERMA — ALPHA CO.</div>
+                        <div class="text-[10px] font-mono text-[#414753] mt-1">Due: 2025-01-11 0800 HRS</div>
+                    </div>
+                    <div class="p-4 hover:bg-[#1c2128] transition-colors cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[12px] font-bold text-white">GLOCK 17 — SN-9902</span>
+                            <span class="text-[10px] font-mono text-accent-warning">1D OVERDUE</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#8b949e]">SGT. MALHOTRA — BRAVO CO.</div>
+                        <div class="text-[10px] font-mono text-[#414753] mt-1">Due: 2025-01-13 1800 HRS</div>
+                    </div>
+                    <div class="p-4 hover:bg-[#1c2128] transition-colors cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[12px] font-bold text-white">SIG SAUER P320 — SN-1102</span>
+                            <span class="text-[10px] font-mono text-accent-warning">DUE TODAY</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#8b949e]">LT. JACKSON — HQ STAFF</div>
+                        <div class="text-[10px] font-mono text-[#414753] mt-1">Due: 2025-01-14 2000 HRS</div>
+                    </div>
+                    <div class="p-4 hover:bg-[#1c2128] transition-colors cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[12px] font-bold text-white">BENELLI M4 — SN-0982</span>
+                            <span class="text-[10px] font-mono text-accent-critical">5D OVERDUE</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#8b949e]">SGT. WOLF — DELTA CO.</div>
+                        <div class="text-[10px] font-mono text-[#414753] mt-1">Due: 2025-01-09 0600 HRS</div>
+                    </div>
+                    <div class="p-4 hover:bg-[#1c2128] transition-colors cursor-pointer">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[12px] font-bold text-white">M249 SAW — SN-3041</span>
+                            <span class="text-[10px] font-mono text-primary">ON SCHEDULE</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#8b949e]">CAPT. ROGERS — CHARLIE CO.</div>
+                        <div class="text-[10px] font-mono text-[#414753] mt-1">Due: 2025-01-15 1200 HRS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Returns Table -->
+    <div class="bg-[#161B22] border border-[#30363D] overflow-hidden">
+        <div class="p-4 border-b border-[#30363D] flex justify-between items-center">
+            <h3 class="text-[11px] font-semibold text-[#8b949e] uppercase tracking-wider">Recently Processed Returns</h3>
+            <button class="text-[10px] font-mono text-primary flex items-center gap-1 hover:underline">VIEW ALL <span class="material-symbols-outlined text-[12px]">chevron_right</span></button>
+        </div>
+        <table class="w-full text-left">
+            <thead class="bg-[#10141a] border-b border-[#30363D]">
+                <tr>
+                    <th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Timestamp</th>
+                    <th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Asset</th>
+                    <th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Officer</th>
+                    <th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Condition</th>
+                    <th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Ammo Returned</th>
+                    <th class="px-6 py-3 text-[10px] font-mono uppercase text-[#8b949e] tracking-wider">Verified</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[#30363D]/50">
+                <tr class="bg-[#0D1117] hover:bg-[#1f6feb]/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2025-01-14 09:22:15</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-white">HK-416 #SN-5521</td>
+                    <td class="px-6 py-4 text-[12px]">SGT. PATEL</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-accent-safe/10 text-accent-safe text-[10px] font-bold border-l-2 border-accent-safe uppercase">Serviceable</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px]">120 RDS</td>
+                    <td class="px-6 py-4"><div class="flex items-center gap-1.5 text-accent-safe text-[11px] font-bold"><span class="material-symbols-outlined text-[16px]">verified</span> PASS</div></td>
+                </tr>
+                <tr class="bg-[#161B22] hover:bg-[#1f6feb]/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2025-01-14 08:45:02</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-white">M249-SAW #SN-0041</td>
+                    <td class="px-6 py-4 text-[12px]">LT. JACKSON</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-accent-warning/10 text-accent-warning text-[10px] font-bold border-l-2 border-accent-warning uppercase">Minor Wear</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px]">340 RDS</td>
+                    <td class="px-6 py-4"><div class="flex items-center gap-1.5 text-accent-safe text-[11px] font-bold"><span class="material-symbols-outlined text-[16px]">verified</span> PASS</div></td>
+                </tr>
+                <tr class="bg-[#0D1117] hover:bg-[#1f6feb]/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2025-01-13 17:30:44</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-white">GLOCK-19 #SN-7788</td>
+                    <td class="px-6 py-4 text-[12px]">CPL. AHMED</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-accent-critical/10 text-accent-critical text-[10px] font-bold border-l-2 border-accent-critical uppercase">Damaged</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px]">0 RDS</td>
+                    <td class="px-6 py-4"><div class="flex items-center gap-1.5 text-accent-critical text-[11px] font-bold"><span class="material-symbols-outlined text-[16px]">error</span> FLAG</div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<script src="shared.js"></script>
+</body></html>

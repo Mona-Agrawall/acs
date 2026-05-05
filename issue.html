@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ACS ARMORY COMMAND SYSTEM - ISSUE / ASSIGN</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0e14; /* surface_container_lowest */
+        }
+        .mono {
+            font-family: 'JetBrains+Mono', monospace;
+        }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full h-[48px] z-50 bg-[#161b22] dark:bg-[#0a0e14] border-b border-[#30363d] dark:border-[#414753]/15 flex justify-between items-center px-4">
+<div class="flex items-center gap-6">
+<h1 class="font-['Inter'] font-semibold text-[18px] uppercase tracking-wider text-[#f0f6fc] dark:text-white flex items-center gap-2">
+                ACS ARMORY COMMAND SYSTEM
+            </h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded text-[#aac7ff]">
+<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-[11px] font-mono w-48 placeholder-[#8b949e] uppercase" placeholder="GLOBAL SEARCH..." type="text"/>
+</div>
+<div class="flex items-center gap-4 ml-4">
+<span class="material-symbols-outlined text-[#8b949e]" data-icon="notifications">notifications</span>
+<div class="flex items-center gap-2">
+<span class="font-mono text-[12px] text-[#c9d1d9]">SGT. SHARMA</span>
+<div class="w-7 h-7 bg-primary-container rounded flex items-center justify-center text-on-primary-container font-bold text-[10px]">QS</div>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[48px] h-[calc(100vh-48px)] w-[220px] z-40 bg-[#161b22] dark:bg-[#181c22] border-r border-[#30363d] dark:border-[#414753]/15 flex flex-col pt-4 pb-8 gap-y-2">
+<nav class="flex-1">
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="acs_dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> DASHBOARD
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="weapon_inventory.html">
+<span class="material-symbols-outlined" data-icon="gun">swords</span> INVENTORY
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="amunition_management.html">
+<span class="material-symbols-outlined" data-icon="explosion">explosion</span> AMMUNITION
+            </a>
+<a class="bg-[#1f6feb] text-white border-l-[3px] border-[#388bfd] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] font-bold" href="issue.html">
+<span class="material-symbols-outlined" data-icon="output">output</span> ISSUE / ASSIGN
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="returns.html">
+<span class="material-symbols-outlined" data-icon="input">input</span> RETURNS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="alert.html">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span> ALERTS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="audit.html">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span> AUDIT LOGS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="reports.html">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span> REPORTS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="user_management.html">
+<span class="material-symbols-outlined" data-icon="person">person</span> USER MANAGEMENT
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-[#30363d] flex flex-col gap-2">
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> SETTINGS
+            </a>
+<a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-all" href="login.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span> LOGOUT
+            </a>
+<div class="px-4 mt-2">
+<p class="font-mono text-[9px] text-[#414753]">v2.4.1 UNCLASSIFIED</p>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-[220px] mt-[48px] h-[calc(100vh-48px)] bg-surface p-8 overflow-y-auto">
+<!-- Asset Header (System Heartbeat) -->
+<div class="w-full h-12 flex items-center justify-between mb-8 bg-surface-container-highest px-6 rounded shadow-sm">
+<h2 class="text-headline-sm font-semibold text-white">ISSUE WEAPON TO OFFICER</h2>
+<div class="flex items-center gap-6 font-mono text-[12px] text-primary">
+<span>SYSTEM: <span class="text-accent-safe">ONLINE</span></span>
+<span class="text-outline">|</span>
+<span>LAT: 42.3621</span>
+<span>LNG: -71.0596</span>
+<span class="text-outline">|</span>
+<span class="text-white">14 JAN 2025 10:48:12 HRS</span>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-8 h-full">
+<!-- LEFT PANEL: FORM -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-8">
+<!-- Step Indicator -->
+<div class="flex items-center gap-4 bg-surface-container-low p-4 rounded border-l-4 border-primary">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">1</span>
+<span class="font-mono text-[11px] uppercase tracking-wider text-primary">SELECT WEAPON</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-outline flex items-center justify-center font-bold text-xs">2</span>
+<span class="font-mono text-[11px] uppercase tracking-wider text-outline">SELECT OFFICER</span>
+</div>
+<div class="flex-1 h-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-outline flex items-center justify-center font-bold text-xs">3</span>
+<span class="font-mono text-[11px] uppercase tracking-wider text-outline">CONFIRM</span>
+</div>
+</div>
+<!-- Form Section -->
+<div class="bg-surface-container-low p-8 rounded flex flex-col gap-8">
+<!-- Step 1: Weapon Selection -->
+<div class="flex flex-col gap-4">
+<label class="font-mono text-[11px] uppercase tracking-[0.08em] text-outline">Step 1: Weapon Serial Number</label>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline group-focus-within:text-primary" data-icon="qr_code_scanner">qr_code_scanner</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant/30 text-white font-mono text-[13px] focus:border-primary focus:ring-2 focus:ring-surface-tint/20 rounded-sm" placeholder="ENTER OR SCAN SERIAL NUMBER..." type="text" value="SN-2891"/>
+</div>
+<!-- Weapon Preview Card -->
+<div class="flex items-center gap-6 p-4 bg-surface-container-high border-l-[3px] border-accent-safe rounded-sm">
+<img alt="M4A1 Assault Rifle" class="w-32 h-20 object-cover rounded opacity-80" data-alt="close-up studio shot of a black M4A1 tactical rifle on a dark gray matte background with dramatic professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4F3ggd31EKvKfhTrak77ixumlREDyQm73DpwfpsBHOAWr5lgKzTjfkeiA_whHeDxTo-hJhLRQJ6gt1oYDZ42W-9fhEOwahZ4ZqkMWMqzQW0HSBsNNDR-GFWeT6Oes0Ioji6gICITeUvpiJyCraR72MZlG804Gr720czC8WyQihqEVKqq3K3MXHFoPjo_tR16ogPC-e67mEhhxAina97hGTFSElo2Vx6suZVyXQARaSbDIs0c7NEuE-et-vWuXZZK5DNGG_qrICj36"/>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-white font-bold text-lg">M4A1 CARBINE</h3>
+<span class="flex items-center gap-1 font-mono text-[10px] text-accent-safe"><span class="w-2 h-2 rounded-full bg-accent-safe"></span> AVAILABLE</span>
+</div>
+<div class="grid grid-cols-2 gap-y-1 mt-2 font-mono text-[11px] text-outline">
+<span>SERIAL: <span class="text-white">SN-2891</span></span>
+<span>CALIBER: <span class="text-white">5.56×45MM</span></span>
+<span>CONDITION: <span class="text-white">SERVICEABLE</span></span>
+<span>LAST INSP: <span class="text-white">02 JAN 2025</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2: Officer Search -->
+<div class="flex flex-col gap-4">
+<label class="font-mono text-[11px] uppercase tracking-[0.08em] text-outline">Step 2: Assignee Identification</label>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline group-focus-within:text-primary" data-icon="badge">badge</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant/30 text-white font-mono text-[13px] focus:border-primary focus:ring-2 focus:ring-surface-tint/20 rounded-sm" placeholder="ENTER OFFICER ID OR SEARCH NAME..." type="text" value="OFF-1947"/>
+</div>
+<!-- Officer Card -->
+<div class="flex items-center gap-6 p-4 bg-surface-container-high border-l-[3px] border-primary rounded-sm">
+<div class="w-20 h-20 bg-surface-container-highest rounded flex items-center justify-center overflow-hidden border border-outline-variant/20">
+<img alt="Officer Portrait" class="w-full h-full object-cover" data-alt="professional portrait of a middle-aged male officer in a crisp military uniform looking direct into camera with a neutral expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNwDWHYVRBhlHybNVHZ7kRy-BiNSdavsKmn7OGvK080mVZbHvUy-Z_ypLuMv_F7_wI-TEi0Xg7BgNpxs13iRMiWrvP_hpw3QSsAziaIsudwvM3EpjNPvmu4XVn006wuCUoW_wRbdmK-euTIg7tUVVhZrU8HbMJeWV-zqezSl5CsZuSkADJ8hrfPma2cFQ40oT7CtzlpnRNTeTOy8IIuevvAY-ihRn2S5dndas8-g74s0txzpco1X63dG29GlDmrPJHiQpUEDxJb1fv"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="text-white font-bold text-lg uppercase">CPL. ARJUN SHARMA</h3>
+<span class="font-mono text-[10px] text-primary px-2 py-0.5 border border-primary/30 rounded">ACTIVE DUTY</span>
+</div>
+<div class="grid grid-cols-2 gap-y-1 mt-2 font-mono text-[11px] text-outline">
+<span>ID: <span class="text-white">OFF-1947</span></span>
+<span>UNIT: <span class="text-white">ALPHA CO. / 3RD BATT</span></span>
+<span>CLEARANCE: <span class="text-white">LVL 4 TOP SEC</span></span>
+<span>AUTH: <span class="text-accent-safe">VERIFIED</span></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3: Action -->
+<div class="pt-4">
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-sm flex items-center justify-center gap-3 hover:bg-primary-container transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+<span class="uppercase tracking-widest text-[14px]">CONFIRM ISSUE &amp; LOG TRANSACTION</span>
+</button>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: LIVE PREVIEW / SUMMARY -->
+<div class="col-span-12 lg:col-span-5 flex flex-col h-full">
+<div class="bg-surface-container-low p-0 rounded h-full flex flex-col border border-outline-variant/10">
+<div class="bg-surface-container-highest px-6 py-4 border-b border-outline-variant/20 flex items-center justify-between">
+<span class="font-mono text-[11px] uppercase tracking-widest text-outline">ISSUE SUMMARY</span>
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="monitor_heart">monitor_heart</span>
+</div>
+<div class="p-8 flex-1 flex flex-col gap-10">
+<!-- Summary Content -->
+<div class="space-y-8">
+<div>
+<h4 class="font-mono text-[10px] text-outline uppercase tracking-[0.2em] mb-4">Transaction Details</h4>
+<div class="space-y-3">
+<div class="flex justify-between items-end border-b border-outline-variant/10 pb-1">
+<span class="font-mono text-[11px] text-outline">ISSUE TYPE:</span>
+<span class="font-mono text-[12px] text-white">STANDARD DEPLOYMENT</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant/10 pb-1">
+<span class="font-mono text-[11px] text-outline">DURATION:</span>
+<span class="font-mono text-[12px] text-white">24 HR WATCH</span>
+</div>
+<div class="flex justify-between items-end border-b border-outline-variant/10 pb-1">
+<span class="font-mono text-[11px] text-outline">AUTH BY:</span>
+<span class="font-mono text-[12px] text-white">MAJ. THOMPSON (DIGITAL)</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-sm border-2 border-dashed border-outline-variant/20 relative">
+<div class="absolute -top-3 left-4 bg-surface-container-low px-2 font-mono text-[10px] text-outline uppercase">Inventory Impacts</div>
+<div class="flex items-center justify-between text-accent-warning">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-mono text-[11px] uppercase">Ammunition Remaining</span>
+</div>
+<span class="font-mono text-[13px] font-bold">1,402 UNITS</span>
+</div>
+</div>
+<!-- Skeleton state for unpopulated data -->
+<div class="space-y-4 opacity-30">
+<h4 class="font-mono text-[10px] text-outline uppercase tracking-[0.2em]">Signature Protocol</h4>
+<div class="h-16 bg-surface-container-highest rounded w-full flex items-center justify-center">
+<span class="font-mono text-[11px] text-outline italic">PENDING BIOMETRIC CONFIRMATION...</span>
+</div>
+</div>
+</div>
+<!-- Receipt Preview (Bottom stick) -->
+<div class="mt-auto p-4 bg-surface-container-lowest border border-outline-variant/20 rounded shadow-inner">
+<div class="flex flex-col items-center gap-2">
+<div class="w-full flex justify-between px-2 font-mono text-[8px] text-outline">
+<span>ACS_MANIFEST_GEN_0042</span>
+<span>14.01.2025</span>
+</div>
+<div class="h-8 w-full bg-[repeating-linear-gradient(90deg,#8b949e,#8b949e_1px,transparent_1px,transparent_4px)] opacity-20"></div>
+<span class="font-mono text-[9px] text-[#414753] uppercase">Draft Manifest - Non Binding until Submission</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Post-Submit Overlay (Hidden by Default - Simplified demonstration structure) -->
+<!-- To see this state, add 'flex' and remove 'hidden' -->
+<div class="fixed inset-0 z-[100] bg-surface-container-lowest/90 backdrop-blur-md hidden items-center justify-center p-6">
+<div class="max-w-xl w-full bg-surface-container-high border-2 border-accent-safe rounded p-12 text-center flex flex-col gap-6 shadow-[0_0_100px_rgba(46,160,67,0.15)]">
+<div class="w-20 h-20 bg-accent-safe/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-accent-safe text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="space-y-2">
+<h2 class="text-3xl font-bold text-white tracking-tight uppercase">Weapon Issued Successfully</h2>
+<p class="font-mono text-outline text-[13px]">Transaction has been broadcasted to central registry.</p>
+</div>
+<div class="grid grid-cols-2 gap-4 bg-surface-container-lowest p-6 rounded border border-outline-variant/10 text-left">
+<div class="space-y-1">
+<p class="font-mono text-[10px] text-outline uppercase">Issue ID</p>
+<p class="font-mono text-[14px] text-white">ISS-20250114-0042</p>
+</div>
+<div class="space-y-1">
+<p class="font-mono text-[10px] text-outline uppercase">Timestamp</p>
+<p class="font-mono text-[14px] text-white">14 JAN 2025, 10:47:33</p>
+</div>
+<div class="space-y-1 col-span-2 pt-4">
+<p class="font-mono text-[10px] text-outline uppercase">Asset Tracked</p>
+<p class="font-mono text-[14px] text-primary">M4A1 CARBINE [SN-2891]</p>
+</div>
+</div>
+<div class="flex gap-4 mt-4">
+<button class="flex-1 bg-surface-container-lowest border border-outline-variant/30 text-white font-bold py-3 px-6 hover:bg-surface-container-highest transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="print">print</span> PRINT RECEIPT
+                </button>
+<button class="flex-1 bg-primary text-on-primary font-bold py-3 px-6 hover:bg-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span> ISSUE ANOTHER
+                </button>
+</div>
+</div>
+</div>
+</div>
+<script src="shared.js"></script>
+</body></html>

@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ACS ARMORY COMMAND SYSTEM - USER MANAGEMENT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body class="dark overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full h-[48px] z-50 bg-[#161b22] dark:bg-[#0a0e14] border-b border-[#30363d] dark:border-[#414753]/15 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+    <span class="font-['Inter'] font-semibold text-[18px] uppercase tracking-wider text-[#f0f6fc] dark:text-white flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#aac7ff]">shield</span>
+        ACS ARMORY COMMAND SYSTEM
+    </span>
+</div>
+<div class="flex items-center gap-6">
+    <div class="relative">
+        <span class="material-symbols-outlined text-[#8b949e] hover:text-[#aac7ff] cursor-pointer transition-colors">notifications</span>
+        <span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+    </div>
+    <div class="flex items-center gap-3 py-1 px-3 bg-[#1c2026] rounded border border-[#30363d]">
+        <span class="font-['JetBrains_Mono'] text-[12px] text-[#aac7ff]">SGT. SHARMA</span>
+        <div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-[10px] font-bold text-on-primary">JS</div>
+    </div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-[48px] h-[calc(100vh-48px)] w-[220px] z-40 bg-[#161b22] dark:bg-[#181c22] border-r border-[#30363d] dark:border-[#414753]/15 flex flex-col pt-4 pb-8 gap-y-1">
+<div class="px-4 mb-4">
+    <div class="text-[11px] font-['JetBrains_Mono'] uppercase tracking-[0.08em] text-[#8b949e]">SYSTEM NAV</div>
+</div>
+<nav class="flex-1 space-y-1">
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="acs_dashboard.html">
+        <span class="material-symbols-outlined text-[18px]">dashboard</span> DASHBOARD
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="weapon_inventory.html">
+        <span class="material-symbols-outlined text-[18px]">swords</span> INVENTORY
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="amunition_management.html">
+        <span class="material-symbols-outlined text-[18px]">explosion</span> AMMUNITION
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="issue.html">
+        <span class="material-symbols-outlined text-[18px]">output</span> ISSUE / ASSIGN
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="returns.html">
+        <span class="material-symbols-outlined text-[18px]">input</span> RETURNS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="alert.html">
+        <span class="material-symbols-outlined text-[18px]">notifications</span> ALERTS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="audit.html">
+        <span class="material-symbols-outlined text-[18px]">assignment</span> AUDIT LOGS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="reports.html">
+        <span class="material-symbols-outlined text-[18px]">trending_up</span> REPORTS
+    </a>
+    <a class="bg-[#1f6feb] text-white border-l-[3px] border-[#388bfd] flex items-center gap-3 px-4 py-2 font-bold font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="user_management.html">
+        <span class="material-symbols-outlined text-[18px]">person</span> USER MANAGEMENT
+    </a>
+</nav>
+<div class="mt-auto border-t border-[#30363d]/50 pt-4 space-y-1">
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="#">
+        <span class="material-symbols-outlined text-[18px]">settings</span> SETTINGS
+    </a>
+    <a class="text-[#8b949e] hover:text-white hover:bg-[#30363d] flex items-center gap-3 px-4 py-2 transition-all font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]" href="login.html">
+        <span class="material-symbols-outlined text-[18px]">logout</span> LOGOUT
+    </a>
+    <div class="px-4 mt-4 opacity-40">
+        <div class="text-[9px] font-['JetBrains_Mono'] text-[#8b949e]">v2.4.1 UNCLASSIFIED</div>
+    </div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[220px] mt-[48px] p-6 h-[calc(100vh-48px)] overflow-y-auto bg-[#0a0e14]">
+    <!-- Header -->
+    <div class="flex justify-between items-end mb-8 border-b border-outline-variant/15 pb-4">
+        <div>
+            <h1 class="text-[28px] font-bold font-headline tracking-tight text-white uppercase">User Management</h1>
+            <p class="text-[13px] text-outline font-body mt-1">Personnel authorization & access control — <span class="text-primary font-mono">ADMIN ACCESS REQUIRED</span></p>
+        </div>
+        <button class="bg-primary hover:bg-primary-container text-on-primary-fixed font-bold py-2 px-6 flex items-center gap-2 transition-all active:scale-95 shadow-lg shadow-primary/10 text-[12px]">
+            <span class="material-symbols-outlined text-[18px]">person_add</span> ADD OPERATOR
+        </button>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-[#161B22] border border-[#30363D] p-4 flex items-center gap-4">
+            <div class="p-3 bg-primary/10 text-primary"><span class="material-symbols-outlined text-[24px]">group</span></div>
+            <div>
+                <div class="text-[10px] font-mono text-[#8b949e] uppercase">Total Personnel</div>
+                <div class="text-[24px] font-mono font-bold text-white">47</div>
+            </div>
+        </div>
+        <div class="bg-[#161B22] border border-[#30363D] p-4 flex items-center gap-4">
+            <div class="p-3 bg-accent-safe/10 text-accent-safe"><span class="material-symbols-outlined text-[24px]">check_circle</span></div>
+            <div>
+                <div class="text-[10px] font-mono text-[#8b949e] uppercase">Active Operators</div>
+                <div class="text-[24px] font-mono font-bold text-white">42</div>
+            </div>
+        </div>
+        <div class="bg-[#161B22] border border-[#30363D] p-4 flex items-center gap-4">
+            <div class="p-3 bg-accent-warning/10 text-accent-warning"><span class="material-symbols-outlined text-[24px]">schedule</span></div>
+            <div>
+                <div class="text-[10px] font-mono text-[#8b949e] uppercase">Pending Approval</div>
+                <div class="text-[24px] font-mono font-bold text-white">03</div>
+            </div>
+        </div>
+        <div class="bg-[#161B22] border border-[#30363D] p-4 flex items-center gap-4">
+            <div class="p-3 bg-accent-critical/10 text-accent-critical"><span class="material-symbols-outlined text-[24px]">block</span></div>
+            <div>
+                <div class="text-[10px] font-mono text-[#8b949e] uppercase">Suspended</div>
+                <div class="text-[24px] font-mono font-bold text-white">02</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="bg-surface-container-low p-4 mb-6 border border-outline-variant/15 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <select class="bg-surface-container-highest border-none text-xs font-mono uppercase px-4 py-2 pr-8 appearance-none focus:ring-1 focus:ring-primary text-on-surface">
+                    <option>ALL ROLES</option>
+                    <option>ADMIN</option>
+                    <option>QUARTERMASTER</option>
+                    <option>OPERATOR</option>
+                    <option>VIEWER</option>
+                </select>
+            </div>
+            <div class="relative">
+                <select class="bg-surface-container-highest border-none text-xs font-mono uppercase px-4 py-2 pr-8 appearance-none focus:ring-1 focus:ring-primary text-on-surface">
+                    <option>ALL STATUS</option>
+                    <option>ACTIVE</option>
+                    <option>SUSPENDED</option>
+                    <option>PENDING</option>
+                </select>
+            </div>
+        </div>
+        <div class="relative grow max-w-md">
+            <span class="material-symbols-outlined absolute left-3 top-2 text-[18px] text-outline">search</span>
+            <input class="w-full bg-surface-container-lowest border border-outline-variant/30 pl-10 pr-4 py-2 text-xs font-mono focus:border-primary focus:ring-0 text-on-surface" placeholder="SEARCH BY NAME, ID, OR UNIT..." type="text"/>
+        </div>
+    </div>
+
+    <!-- Personnel Table -->
+    <div class="bg-surface-container-low border border-outline-variant/15 overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-[#1C2330] border-b border-outline-variant/20">
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Operator ID</th>
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Name</th>
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Rank</th>
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Unit</th>
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Role</th>
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Clearance</th>
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Status</th>
+                    <th class="px-6 py-4 text-[11px] uppercase tracking-[0.08em] text-outline font-semibold">Last Active</th>
+                    <th class="px-6 py-4 text-right"></th>
+                </tr>
+            </thead>
+            <tbody class="text-sm">
+                <tr class="hover:bg-surface-container-highest/50 border-b border-outline-variant/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-primary font-bold">OPR-001</td>
+                    <td class="px-6 py-4 font-semibold text-white">SGT. JASPREET SHARMA</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">SERGEANT</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">QM DIVISION</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-primary/10 text-primary text-[10px] font-bold border-l-2 border-primary uppercase">ADMIN</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-accent-safe font-bold">LVL 5 — TOP SECRET</td>
+                    <td class="px-6 py-4"><span class="inline-flex items-center gap-1 px-2 py-0.5 bg-accent-safe/10 text-accent-safe text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-accent-safe"></span>ACTIVE</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">NOW</td>
+                    <td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-outline hover:text-white">more_vert</button></td>
+                </tr>
+                <tr class="bg-surface-container-lowest/30 hover:bg-surface-container-highest/50 border-b border-outline-variant/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-primary font-bold">OPR-012</td>
+                    <td class="px-6 py-4 font-semibold text-white">LT. DAVID MILLER</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">LIEUTENANT</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">ALPHA CO.</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-accent-warning/10 text-accent-warning text-[10px] font-bold border-l-2 border-accent-warning uppercase">QUARTERMASTER</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">LVL 4 — SECRET</td>
+                    <td class="px-6 py-4"><span class="inline-flex items-center gap-1 px-2 py-0.5 bg-accent-safe/10 text-accent-safe text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-accent-safe"></span>ACTIVE</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">2 hrs ago</td>
+                    <td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-outline hover:text-white">more_vert</button></td>
+                </tr>
+                <tr class="hover:bg-surface-container-highest/50 border-b border-outline-variant/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-primary font-bold">OPR-023</td>
+                    <td class="px-6 py-4 font-semibold text-white">CPL. ARJUN VERMA</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">CORPORAL</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">BRAVO CO.</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-surface-bright/50 text-on-surface text-[10px] font-bold border-l-2 border-[#8b949e] uppercase">OPERATOR</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">LVL 3 — CONFIDENTIAL</td>
+                    <td class="px-6 py-4"><span class="inline-flex items-center gap-1 px-2 py-0.5 bg-accent-critical/10 text-accent-critical text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-accent-critical"></span>SUSPENDED</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">3 days ago</td>
+                    <td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-outline hover:text-white">more_vert</button></td>
+                </tr>
+                <tr class="bg-surface-container-lowest/30 hover:bg-surface-container-highest/50 border-b border-outline-variant/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-primary font-bold">OPR-034</td>
+                    <td class="px-6 py-4 font-semibold text-white">CAPT. SARAH ROGERS</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">CAPTAIN</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">CHARLIE CO.</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-accent-warning/10 text-accent-warning text-[10px] font-bold border-l-2 border-accent-warning uppercase">QUARTERMASTER</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-accent-safe font-bold">LVL 5 — TOP SECRET</td>
+                    <td class="px-6 py-4"><span class="inline-flex items-center gap-1 px-2 py-0.5 bg-accent-safe/10 text-accent-safe text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-accent-safe"></span>ACTIVE</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">5 hrs ago</td>
+                    <td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-outline hover:text-white">more_vert</button></td>
+                </tr>
+                <tr class="hover:bg-surface-container-highest/50 border-b border-outline-variant/5 transition-colors">
+                    <td class="px-6 py-4 font-mono text-primary font-bold">OPR-041</td>
+                    <td class="px-6 py-4 font-semibold text-white">PVT. MIKE WOLF</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">PRIVATE</td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">DELTA CO.</td>
+                    <td class="px-6 py-4"><span class="px-2 py-0.5 bg-[#414753]/30 text-[#8b949e] text-[10px] font-bold border-l-2 border-[#414753] uppercase">VIEWER</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">LVL 2 — RESTRICTED</td>
+                    <td class="px-6 py-4"><span class="inline-flex items-center gap-1 px-2 py-0.5 bg-accent-warning/10 text-accent-warning text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-accent-warning"></span>PENDING</span></td>
+                    <td class="px-6 py-4 font-mono text-[12px] text-[#8b949e]">NEW</td>
+                    <td class="px-6 py-4 text-right"><button class="material-symbols-outlined text-outline hover:text-white">more_vert</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-6 flex items-center justify-between">
+        <span class="text-[11px] font-mono text-outline uppercase">Showing 1-10 of 47 personnel</span>
+        <div class="flex items-center gap-1">
+            <button class="px-4 py-2 bg-surface-container-low border border-outline-variant/30 text-[11px] font-mono uppercase hover:bg-surface-container-highest transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">chevron_left</span> Prev
+            </button>
+            <button class="w-9 h-9 bg-primary text-on-primary-fixed font-mono text-xs font-bold">1</button>
+            <button class="w-9 h-9 hover:bg-surface-container-highest font-mono text-xs">2</button>
+            <button class="w-9 h-9 hover:bg-surface-container-highest font-mono text-xs">3</button>
+            <span class="px-2 font-mono">...</span>
+            <button class="w-9 h-9 hover:bg-surface-container-highest font-mono text-xs">5</button>
+            <button class="px-4 py-2 bg-surface-container-low border border-outline-variant/30 text-[11px] font-mono uppercase hover:bg-surface-container-highest transition-colors flex items-center gap-1">
+                Next <span class="material-symbols-outlined text-sm">chevron_right</span>
+            </button>
+        </div>
+    </div>
+</main>
+<script src="shared.js"></script>
+</body></html>

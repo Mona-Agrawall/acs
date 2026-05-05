@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ACS ARMORY COMMAND SYSTEM - ALERTS &amp; MONITORING</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="tailwind.config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body class="dark overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full h-[48px] z-50 bg-[#161b22] dark:bg-[#0a0e14] border-b border-[#30363d] dark:border-[#414753]/15 flex justify-between items-center px-4">
+<div class="flex items-center gap-4">
+<span class="font-['Inter'] font-semibold text-[18px] uppercase tracking-wider text-[#f0f6fc] dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-[#aac7ff]" data-icon="shield">shield</span>
+                ACS ARMORY COMMAND SYSTEM
+            </span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-[#8b949e]" data-icon="search">search</span>
+<input class="bg-[#0a0e14] border border-[#30363d] rounded-[2px] h-8 pl-10 pr-4 text-[11px] font-mono text-[#8b949e] focus:border-[#aac7ff] focus:ring-0 w-64" placeholder="GLOBAL SEARCH..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative hover:bg-[#1f6feb]/10 p-1 rounded transition-colors">
+<span class="material-symbols-outlined text-[#8b949e]" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-[#30363d]">
+<span class="font-['Inter'] font-semibold text-[12px] text-[#aac7ff]">SGT. SHARMA</span>
+<div class="w-8 h-8 rounded-[2px] overflow-hidden border border-[#414753]">
+<img alt="Sgt Sharma Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a military quartermaster in tactical gear, sharp focus, professional lighting, dark aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjXJC_ChGSfu0Be_1haN0n1lhcduZ4zTCA1MHDpKMY0tazCsDSvHr70Xb7a6YbFJwmQ5tXXNZd0e8tVvOxjbuagDex8HN6IRnzxQ8LDB0R62-87ppDMwXs394Cqg9teeEUxGDBQ5dk0aakEuLrA08JR4QXkW2w7tzSlHODwRQwAkMn2MhyfIHi6q_yRYh1gdHjyHuxPPjBmk0hOxdGqcBm9xJXM9Sx552edT4gobB38gVjtIsIwMdGOU_6QWWe3855ZqgCXVruky2y"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-[48px] h-[calc(100vh-48px)] w-[220px] z-40 bg-[#161b22] dark:bg-[#181c22] border-r border-[#30363d] dark:border-[#414753]/15 flex flex-col pt-4 pb-8 gap-y-1">
+<div class="px-4 mb-4">
+<div class="text-[11px] font-mono uppercase tracking-[0.08em] text-[#8b949e]">ARMORY COMMAND</div>
+<div class="text-[9px] font-mono text-[#8b949e]/50">v2.4.1 UNCLASSIFIED</div>
+</div>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="acs_dashboard.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="dashboard">dashboard</span> DASHBOARD
+        </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="weapon_inventory.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="gun">swords</span> INVENTORY
+        </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="amunition_management.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="explosion">explosion</span> AMMUNITION
+        </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="issue.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="output">output</span> ISSUE / ASSIGN
+        </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="returns.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="input">input</span> RETURNS
+        </a>
+<a class="bg-[#1f6feb] text-white border-l-[3px] border-[#388bfd] flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] font-bold" href="alert.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="notifications">notifications</span> ALERTS
+        </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="audit.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="assignment">assignment</span> AUDIT LOGS
+        </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="reports.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="trending_up">trending_up</span> REPORTS
+        </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="user_management.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="person">person</span> USER MANAGEMENT
+        </a>
+<div class="mt-auto pt-4 border-t border-[#30363d]/50">
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="settings">settings</span> SETTINGS
+            </a>
+<a class="text-[#8b949e] hover:bg-[#30363d] hover:text-white flex items-center gap-3 px-4 py-2 font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-all" href="login.html">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span> LOGOUT
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-[220px] mt-[48px] p-6 h-[calc(100vh-48px)] overflow-y-auto bg-[#0a0e14]">
+<!-- Header / Asset Bar -->
+<div class="flex items-center justify-between h-[48px] bg-[#31353c] px-4 mb-6 rounded-[2px]">
+<h1 class="font-headline font-semibold text-[1.25rem] tracking-tight">ALERTS &amp; MONITORING</h1>
+<div class="flex items-center gap-6 font-mono text-[11px] text-[#c1c6d6]">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-accent-safe rounded-full animate-pulse"></span>
+                    SYSTEM HEALTH: NOMINAL
+                </div>
+<div>LAT: 28.6139 | LNG: 77.2090</div>
+<div>ID: 0x992-ALERT-SEC</div>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-1 mb-6 border-b border-[#30363d]/30">
+<button class="px-6 py-3 bg-[#161b22] text-[#aac7ff] border-b-2 border-[#aac7ff] font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em]">
+                ALL (8)
+            </button>
+<button class="px-6 py-3 hover:bg-[#161b22] text-[#8b949e] font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-colors">
+                OVERDUE (3)
+            </button>
+<button class="px-6 py-3 hover:bg-[#161b22] text-[#8b949e] font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-colors">
+                LOW AMMO (4)
+            </button>
+<button class="px-6 py-3 hover:bg-[#161b22] text-[#8b949e] font-['JetBrains_Mono'] text-[11px] uppercase tracking-[0.08em] transition-colors">
+                SYSTEM (1)
+            </button>
+</div>
+<!-- Alert List -->
+<div class="space-y-3">
+<!-- Alert Item: Critical -->
+<div class="flex items-center bg-[#161b22] border border-[#30363d] h-[80px] rounded-[2px] border-l-[4px] border-l-[#8B1538] transition-all hover:bg-[#1c2128]">
+<div class="px-4 flex flex-col justify-center min-w-[120px]">
+<span class="text-[10px] font-mono text-accent-critical font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="report" style="font-variation-settings: 'FILL' 1;">report</span> CRITICAL
+                    </span>
+<span class="text-[12px] font-mono text-[#8b949e] mt-1">14:22:05</span>
+</div>
+<div class="flex-grow px-2">
+<h3 class="font-headline font-semibold text-[14px] text-white">OVERDUE ASSET: SIG SAUER P320</h3>
+<p class="text-[13px] font-body text-[#8b949e] mt-0.5">Asset #SIG-9002 failed to return at scheduled checkpoint 0800 HRS.</p>
+</div>
+<div class="px-4 text-right">
+<div class="text-[11px] font-mono text-[#aac7ff]">ASSIGNED: CPL. JACKSON</div>
+<div class="text-[10px] font-mono text-[#8b949e]">UNIT: 4TH INFANTRY BATT.</div>
+</div>
+<div class="px-6 border-l border-[#30363d]/50 flex gap-4">
+<button class="text-[11px] font-mono text-[#aac7ff] hover:underline uppercase tracking-wider">CONTACT OFFICER</button>
+<button class="text-[11px] font-mono text-accent-critical hover:underline uppercase tracking-wider">ESCALATE</button>
+</div>
+</div>
+<!-- Alert Item: Warning -->
+<div class="flex items-center bg-[#161b22] border border-[#30363d] h-[80px] rounded-[2px] border-l-[4px] border-l-[#9E6A03] transition-all hover:bg-[#1c2128]">
+<div class="px-4 flex flex-col justify-center min-w-[120px]">
+<span class="text-[10px] font-mono text-accent-warning font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span> WARNING
+                    </span>
+<span class="text-[12px] font-mono text-[#8b949e] mt-1">11:05:30</span>
+</div>
+<div class="flex-grow px-2">
+<h3 class="font-headline font-semibold text-[14px] text-white">LOW STOCK: 5.56MM NATO (M855)</h3>
+<p class="text-[13px] font-body text-[#8b949e] mt-0.5">Current inventory dropped below 15% threshold. 4,200 rounds remaining.</p>
+</div>
+<div class="px-4 text-right">
+<div class="text-[11px] font-mono text-[#aac7ff]">BIN: AM-04-SEC-B</div>
+<div class="text-[10px] font-mono text-[#8b949e]">SECTOR: NORTH ARMORY</div>
+</div>
+<div class="px-6 border-l border-[#30363d]/50 flex gap-4">
+<button class="text-[11px] font-mono text-[#aac7ff] hover:underline uppercase tracking-wider">REORDER</button>
+<button class="text-[11px] font-mono text-[#8b949e] hover:underline uppercase tracking-wider">DISMISS</button>
+</div>
+</div>
+<!-- Alert Item: Warning -->
+<div class="flex items-center bg-[#161b22] border border-[#30363d] h-[80px] rounded-[2px] border-l-[4px] border-l-[#9E6A03] transition-all hover:bg-[#1c2128]">
+<div class="px-4 flex flex-col justify-center min-w-[120px]">
+<span class="text-[10px] font-mono text-accent-warning font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span> WARNING
+                    </span>
+<span class="text-[12px] font-mono text-[#8b949e] mt-1">09:12:44</span>
+</div>
+<div class="flex-grow px-2">
+<h3 class="font-headline font-semibold text-[14px] text-white">MAINTENANCE DUE: M240L MACHINE GUN</h3>
+<p class="text-[13px] font-body text-[#8b949e] mt-0.5">Weapon System #M240-881 requires 6-month calibration and deep clean.</p>
+</div>
+<div class="px-4 text-right">
+<div class="text-[11px] font-mono text-[#aac7ff]">LOC: RACK 12-A</div>
+<div class="text-[10px] font-mono text-[#8b949e]">DAYS OVERDUE: 02</div>
+</div>
+<div class="px-6 border-l border-[#30363d]/50 flex gap-4">
+<button class="text-[11px] font-mono text-[#aac7ff] hover:underline uppercase tracking-wider">SCHEDULE</button>
+<button class="text-[11px] font-mono text-[#8b949e] hover:underline uppercase tracking-wider">DISMISS</button>
+</div>
+</div>
+<!-- Alert Item: Info -->
+<div class="flex items-center bg-[#161b22] border border-[#30363d] h-[80px] rounded-[2px] border-l-[4px] border-l-[#1F6FEB] transition-all hover:bg-[#1c2128]">
+<div class="px-4 flex flex-col justify-center min-w-[120px]">
+<span class="text-[10px] font-mono text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span> SYSTEM
+                    </span>
+<span class="text-[12px] font-mono text-[#8b949e] mt-1">08:00:01</span>
+</div>
+<div class="flex-grow px-2">
+<h3 class="font-headline font-semibold text-[14px] text-white">DAILY REPORT READY</h3>
+<p class="text-[13px] font-body text-[#8b949e] mt-0.5">Automated inventory reconciliation for 2024-05-21 completed successfully.</p>
+</div>
+<div class="px-4 text-right">
+<div class="text-[11px] font-mono text-[#aac7ff]">SIZE: 2.4 MB</div>
+<div class="text-[10px] font-mono text-[#8b949e]">TYPE: PDF/XLS</div>
+</div>
+<div class="px-6 border-l border-[#30363d]/50 flex gap-4">
+<button class="text-[11px] font-mono text-[#aac7ff] hover:underline uppercase tracking-wider">DOWNLOAD</button>
+<button class="text-[11px] font-mono text-[#8b949e] hover:underline uppercase tracking-wider">DISMISS</button>
+</div>
+</div>
+<!-- Alert Item: Critical -->
+<div class="flex items-center bg-[#161b22] border border-[#30363d] h-[80px] rounded-[2px] border-l-[4px] border-l-[#8B1538] transition-all hover:bg-[#1c2128]">
+<div class="px-4 flex flex-col justify-center min-w-[120px]">
+<span class="text-[10px] font-mono text-accent-critical font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="report" style="font-variation-settings: 'FILL' 1;">report</span> CRITICAL
+                    </span>
+<span class="text-[12px] font-mono text-[#8b949e] mt-1">06:45:12</span>
+</div>
+<div class="flex-grow px-2">
+<h3 class="font-headline font-semibold text-[14px] text-white">UNAUTHORIZED ACCESS ATTEMPT</h3>
+<p class="text-[13px] font-body text-[#8b949e] mt-0.5">Biometric failure at Sector C Primary Armory Gate. IP: 192.168.1.104</p>
+</div>
+<div class="px-4 text-right">
+<div class="text-[11px] font-mono text-[#aac7ff]">LOC: SECTOR C</div>
+<div class="text-[10px] font-mono text-[#8b949e]">DEVICE: GATE-04</div>
+</div>
+<div class="px-6 border-l border-[#30363d]/50 flex gap-4">
+<button class="text-[11px] font-mono text-[#aac7ff] hover:underline uppercase tracking-wider">VIEW FEED</button>
+<button class="text-[11px] font-mono text-accent-critical hover:underline uppercase tracking-wider">LOCKDOWN</button>
+</div>
+</div>
+</div>
+<!-- System Stats / Footer HUD overlay -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-4 rounded-[2px] border border-[#30363d]/30">
+<div class="text-[10px] font-mono text-[#8b949e] uppercase tracking-widest mb-2">Active Alerts</div>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-headline font-bold text-white">08</span>
+<span class="text-[11px] font-mono text-accent-critical">+2 IN LAST 1HR</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-[2px] border border-[#30363d]/30">
+<div class="text-[10px] font-mono text-[#8b949e] uppercase tracking-widest mb-2">Mean Time to Resolve</div>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-headline font-bold text-white">1.4h</span>
+<span class="text-[11px] font-mono text-accent-safe">-15% FROM AVG</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-[2px] border border-[#30363d]/30">
+<div class="text-[10px] font-mono text-[#8b949e] uppercase tracking-widest mb-2">System Reliability</div>
+<div class="flex items-end justify-between">
+<span class="text-3xl font-headline font-bold text-white">99.9%</span>
+<span class="text-[11px] font-mono text-[#8b949e]">UPTIME 48D</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action for Alert Configuration (Limited Suppression) -->
+<div class="fixed bottom-6 right-6 flex flex-col gap-3">
+<button class="bg-[#1f6feb] text-white w-12 h-12 flex items-center justify-center rounded-[2px] shadow-lg hover:bg-[#388bfd] transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="bg-[#262a31] text-white w-12 h-12 flex items-center justify-center rounded-[2px] shadow-lg border border-[#414753]/30 hover:bg-[#31353c] transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<script src="shared.js"></script>
+</body></html>
